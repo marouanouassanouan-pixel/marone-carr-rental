@@ -1,0 +1,293 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MARONE Car Rental</title>
+  <meta name="description" content="Location de voitures — MARONE Car Rental" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="fab" href="#booking"><span id="fabText" data-i18n="reserve_now">Réserver maintenant</span></a>
+
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <img src="images/logo.png" alt="MARONE Logo" />
+        <div>
+          <div class="name">MARONE Car Rental</div>
+          <div style="font-size:12px;opacity:.85;">+212 6 65 19 99 41 — marouanouassanouan@gmail.com</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home" data-i18n="nav_home">Accueil</a>
+        <a href="#fleet" data-i18n="nav_fleet">Flotte</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#booking" data-i18n="nav_booking">Réservation</a>
+        <button class="lang-toggle" onclick="setLang(state.lang==='fr'?'ar':'fr')">FR/AR</button>
+      </nav>
+    </div>
+    <div class="hero-wrap" id="home">
+      <div class="container hero">
+        <div class="hero-left">
+          <h1 data-i18n="headline">Louez la voiture idéale facilement — MARONE</h1>
+          <p data-i18n="subhead">Tarifs clairs, livraison en ville, assistance 24/7. Choisissez parmi économique, familiale et luxe.</p>
+
+          <div class="search-card" aria-label="Recherche voiture">
+            <input type="text" id="pickup" placeholder="Ville de prise en charge (ex: Tanger)" />
+            <label id="fromDateLbl" for="fromDate" style="align-self:center;color:#fff;display:none">De</label>
+            <input type="date" id="fromDate" />
+            <label id="toDateLbl" for="toDate" style="align-self:center;color:#fff;display:none">À</label>
+            <input type="date" id="toDate" />
+            <select id="carType">
+              <option value="">Type de voiture</option>
+              <option value="econ">Économique</option>
+              <option value="sedan">Compacte/Familiale</option>
+              <option value="suv">SUV</option>
+              <option value="lux">Luxe</option>
+            </select>
+            <button onclick="quickSearch()" data-i18n="search_btn">Rechercher</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <img src="https://source.unsplash.com/featured/900x550/?car,city,blue" alt="Car hero">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Services -->
+    <section id="services" class="section">
+      <h2 data-i18n="services_title">Nos services</h2>
+      <div class="grid">
+        <div class="card">
+          <h3 data-i18n="s1">Location journalière</h3>
+          <p class="note" data-i18n="s1d">Flexible et pratique pour les trajets courts</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="s2">Location longue durée</h3>
+          <p class="note" data-i18n="s2d">Contrats mensuels pour particuliers et entreprises</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="s3">Livraison du véhicule</h3>
+          <p class="note" data-i18n="s3d">Remise et reprise à votre adresse en ville</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="s4">Chauffeur sur demande</h3>
+          <p class="note" data-i18n="s4d">Chauffeur professionnel disponible</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fleet -->
+    <section id="fleet" class="section">
+      <h2 data-i18n="fleet_title">Notre flotte</h2>
+      <div class="grid">
+        <!-- Dacia Logan -->
+        <div class="card">
+          <img src="https://source.unsplash.com/featured/800x500/?dacia,logan" alt="Dacia Logan">
+          <div class="meta">
+            <div>
+              <strong>Dacia Logan</strong>
+              <div class="badge">Manuelle</div>
+            </div>
+            <div class="price">300 MAD/jour</div>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <a class="badge" href="#booking" onclick="prefill('Dacia Logan')">Réserver</a>
+            <a class="badge" href="tel:+212665199941">Appeler</a>
+          </div>
+        </div>
+
+        <!-- Fiat 500 -->
+        <div class="card">
+          <img src="https://source.unsplash.com/featured/800x500/?fiat,500,car" alt="Fiat 500">
+          <div class="meta">
+            <div>
+              <strong>Fiat 500</strong>
+              <div class="badge">Manuelle</div>
+            </div>
+            <div class="price">250 MAD/jour</div>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <a class="badge" href="#booking" onclick="prefill('Fiat 500')">Réserver</a>
+            <a class="badge" href="tel:+212665199941">Appeler</a>
+          </div>
+        </div>
+
+        <!-- Dacia Sandero Automatique -->
+        <div class="card">
+          <img src="https://source.unsplash.com/featured/800x500/?dacia,sandero,automatic" alt="Dacia Sandero Automatique">
+          <div class="meta">
+            <div>
+              <strong>Dacia Sandero</strong>
+              <div class="badge">Automatique</div>
+            </div>
+            <div class="price">400 MAD/jour</div>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <a class="badge" href="#booking" onclick="prefill('Dacia Sandero Automatique')">Réserver</a>
+            <a class="badge" href="tel:+212665199941">Appeler</a>
+          </div>
+        </div>
+
+        <!-- Renault Clio 5 -->
+        <div class="card">
+          <img src="https://source.unsplash.com/featured/800x500/?renault,clio-5" alt="Renault Clio 5">
+          <div class="meta">
+            <div>
+              <strong>Renault Clio 5</strong>
+              <div class="badge">Manuelle</div>
+            </div>
+            <div class="price">350 MAD/jour</div>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <a class="badge" href="#booking" onclick="prefill('Renault Clio 5')">Réserver</a>
+            <a class="badge" href="tel:+212665199941">Appeler</a>
+          </div>
+        </div>
+
+        <!-- Toyota Yaris Automatique -->
+        <div class="card">
+          <img src="https://source.unsplash.com/featured/800x500/?toyota,yaris,automatic" alt="Toyota Yaris Automatique">
+          <div class="meta">
+            <div>
+              <strong>Toyota Yaris</strong>
+              <div class="badge">Automatique</div>
+            </div>
+            <div class="price">450 MAD/jour</div>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <a class="badge" href="#booking" onclick="prefill('Toyota Yaris Automatique')">Réserver</a>
+            <a class="badge" href="tel:+212665199941">Appeler</a>
+          </div>
+        </div>
+
+        <!-- Hyundai Tucson SUV -->
+        <div class="card">
+          <img src="https://source.unsplash.com/featured/800x500/?hyundai,tucson,suv" alt="Hyundai Tucson">
+          <div class="meta">
+            <div>
+              <strong>Hyundai Tucson</strong>
+              <div class="badge">Automatique</div>
+            </div>
+            <div class="price">700 MAD/jour</div>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <a class="badge" href="#booking" onclick="prefill('Hyundai Tucson')">Réserver</a>
+            <a class="badge" href="tel:+212665199941">Appeler</a>
+          </div>
+        </div>
+
+        <!-- Mercedes Classe C -->
+        <div class="card">
+          <img src="https://source.unsplash.com/featured/800x500/?mercedes,c-class" alt="Mercedes Classe C">
+          <div class="meta">
+            <div>
+              <strong>Mercedes Classe C</strong>
+              <div class="badge">Automatique</div>
+            </div>
+            <div class="price">900 MAD/jour</div>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <a class="badge" href="#booking" onclick="prefill('Mercedes Classe C')">Réserver</a>
+            <a class="badge" href="tel:+212665199941">Appeler</a>
+          </div>
+        </div>
+
+        <!-- Range Rover Evoque -->
+        <div class="card">
+          <img src="https://source.unsplash.com/featured/800x500/?range-rover,evoque" alt="Range Rover Evoque">
+          <div class="meta">
+            <div>
+              <strong>Range Rover Evoque</strong>
+              <div class="badge">Automatique</div>
+            </div>
+            <div class="price">1200 MAD/jour</div>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <a class="badge" href="#booking" onclick="prefill('Range Rover Evoque')">Réserver</a>
+            <a class="badge" href="tel:+212665199941">Appeler</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="booking" class="section">
+      <h2 data-i18n="book_title">Réservation</h2>
+      <div class="booking">
+        <div class="form">
+          <form id="bookingForm" onsubmit="return submitBooking(event)">
+            <div class="field">
+              <label data-i18n="name">Nom complet</label>
+              <input type="text" id="name" placeholder="Votre nom" required />
+            </div>
+            <div class="field">
+              <label data-i18n="phone">Téléphone (WhatsApp)</label>
+              <input type="tel" id="phone" placeholder="+2126XXXXXXXX" required />
+            </div>
+            <div class="field">
+              <label data-i18n="car">Véhicule</label>
+              <select id="selectedCar" required>
+                <option value="">--</option>
+                <option>Dacia Logan</option>
+                <option>Fiat 500</option>
+                <option>Dacia Sandero Automatique</option>
+                <option>Renault Clio 5</option>
+                <option>Toyota Yaris Automatique</option>
+                <option>Hyundai Tucson</option>
+                <option>Mercedes Classe C</option>
+                <option>Range Rover Evoque</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <div style="flex:1" class="field">
+                <label id="fromDateLbl2" data-i18n="from">De</label>
+                <input type="date" id="startDate" required />
+              </div>
+              <div style="flex:1" class="field">
+                <label id="toDateLbl2" data-i18n="to">À</label>
+                <input type="date" id="endDate" required />
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="notes">Notes</label>
+              <textarea id="notes" rows="3" placeholder="Ex: Livraison à l’aéroport"></textarea>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="submit" class="lang-toggle" style="background:#0b76ef;color:#fff" data-i18n="submit">Envoyer</button>
+              <a class="lang-toggle" id="waBtn" href="https://wa.me/212665199941?text=Je%20veux%20réserver%20une%20voiture" target="_blank" rel="noopener" data-i18n="whatsapp_book">Réserver via WhatsApp</a>
+            </div>
+          </form>
+        </div>
+
+        <div class="contact-card card">
+          <h3 data-i18n="contact_title">Contact</h3>
+          <p><strong>Tél:</strong> <a href="tel:+212665199941">+212 6 65 19 99 41</a></p>
+          <p><strong>Email:</strong> <a href="mailto:marouanouassanouan@gmail.com">marouanouassanouan@gmail.com</a></p>
+          <p class="note" data-i18n="hours">Heures: 08:00 – 20:00 (Sam–Jeu)</p>
+
+          <div class="card" style="margin-top:12px">
+            <h4 data-i18n="insurance_title">Assurance</h4>
+            <p class="note" data-i18n="insurance_txt">
+              Le prix inclut l’assurance de base. Des frais additionnels peuvent s’appliquer pour la conduite hors ville.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> MARONE Car Rental — Tous droits réservés.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
